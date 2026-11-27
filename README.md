@@ -50,8 +50,8 @@ microphone.
 ## Set up Discord
 
 1. **In Anemone**, open the devices panel (the sliders icon in the header) and check:
-   - **Microphone**: your microphone;
-   - **Headphones**: your headphones or speakers;
+   - **Input**: your microphone (pick its channel if the input is stereo, e.g. "Analogue 1/2");
+   - **Output**: your headphones or speakers;
    - **Call output**: `CABLE Input (VB-Audio Virtual Cable)`.
 2. **In Discord**, open *User Settings*, then *Voice & Video*:
    - **Input device**: `CABLE Output (VB-Audio Virtual Cable)`;
@@ -68,9 +68,53 @@ In a game with its own voice chat, pick `CABLE Output` as the microphone, and tu
 - **Your PC's sound went silent after installing VB-Cable?** Windows sometimes makes the cable the default device. Press Win+R, type `mmsys.cpl`, and set your own speakers or headphones (*Playback*) and microphone (*Recording*) back as the default devices. Never set `CABLE Input` as the default output: everything your PC plays would go to the call.
 - Closing the window keeps Anemone running in the notification area. Settings are kept in `%APPDATA%\Anemone\settings.json`.
 
+## Reference
+
+The window keeps its text short; this is the manual.
+
+**Header**
+- Click **anemone** for the version, the credits and *Check for updates*. At launch, at most once a day, Anemone asks GitHub for its latest release (one request, nothing about you or your PC is sent). A violet dot by the name means a newer version is out; *Download* opens its page.
+- The **dropouts** counter counts audio that came too late since launch: *Call* (the sound missed the cable), *Music* (the player was not fed in time), *Denoiser* (a moment of voice went through without noise removal). A few per evening is normal; it turns amber at 3 or more in a minute. If it climbs: Windows' *High performance* power mode, the interface plugged straight into the PC, heavy apps closed, and as a last resort noise removal off.
+- **Layouts**: *Default*, *Soundboard* and *Music*. Each keeps your changes (marked with a star); choosing it again resets them. Drag a panel by its handle; *–* hides a panel, and the layout menu shows it again.
+- **ON AIR / OFF**: off, nothing goes to Discord or to your headphones.
+
+**Signal path**: microphone → voice → FX rack → mix with music and pads → limiter → Discord and headphones. Noise removal and the FX only touch your voice.
+
+**Voice**
+- *Clean*: noise removed, level held, nothing added. *Broadcast*: a lighter radio sound, more movement. *Radio* (default): an FM host, boxy low mids and nasal edge out, air on top, very steady. *Radio+*: more compression, saturation and air, a soft clipper; the most tiring.
+- **Noise removal** (on by default) takes out steady noise (fans, room) before the rest.
+- Meters: *Mic* is the peak before processing, *Voice* the processed voice, *Comp* the gain reduction. The *Speaking* light is on when Anemone hears speech; the music ducks then.
+- The level advice: Anemone lifts a quiet input, but the preamp's hiss rises with it, so raise the gain at the source. A clipped input cannot be repaired.
+
+**FX rack**
+- Click a slot to switch it; right-click for the effect, its variant, amount, hotkey and mode. *Toggle*: a press switches it, and a slot left on is on again at the next launch. *Hold*: on while the key or the mouse is held.
+- *Autotune*: Hard (robotic), Soft (natural), Max; Chromatic or a key. *Space*: Echo, Reverb, Canyon. *Lo-fi*: Telephone, Megaphone, Walkie (its squelch on release in Hold, at the end of speech in Toggle). *Demon*: Demon (lower, darker), Possessed (an octave below added).
+- VST3 slots show their CPU cost. A missing plugin keeps its settings until it is found again (search under Devices). After an abnormal exit, VST3 slots load nothing until you reload them from the message or the tray icon. The search opens each plugin in a separate process; Waves is skipped.
+
+**Soundboard**
+- Click a pad to play it, drop a file on it to replace its sound, right-click for its volume, hotkey, re-click behaviour (*Restart* or *Stop*) and *Clear*. mp3, wav or flac, 60 s at most.
+- *Layer*: up to 16 sounds at once; a pad played again starts over. *Cut*: a pad cuts the others with a short fade.
+
+**Music**
+- Drop files on the top (*Play now*) or the list (*Add to playlist*), or *+ Add*. Double-click a track to play it. A missing file is skipped.
+- *Continue* on: the next track follows; off, playback stops and the next one waits, like a jingle.
+- Click or drag the bar to seek; ← and → jump 5 s. Double-click the volume for -12 dB.
+
+**Mix and output**
+- The presets set the three sliders (*Custom* otherwise). *Duck*: how far the music goes under your voice (the pads never duck). *Attack* and *Release*: how fast. *Limiter*: the reduction on the whole mix.
+- *Discord* shows the peak sent to the call. *Headphones* goes up to 0 dB and never changes what Discord gets. *Hear my own voice* puts your processed voice in your headphones.
+
+**Devices**
+- *Input*, *Output*, *Call output* (VB-Cable's input, which Discord takes as its microphone). A stereo input offers channel 1, 2, or 1 + 2 (averaged).
+- *Become Windows' microphone while Anemone runs*: for apps without a microphone setting; given back when Anemone quits.
+- *Open the device log* shows what an interface really gave when one stays silent.
+- Without VB-Cable, nothing goes to Discord, but your headphones still work.
+
+**Hotkeys**: Ctrl or Alt with a letter, a digit or the numpad, or F1 to F24. Ctrl+Alt alone is AltGr, so add Shift. Right-click a command (ON AIR, Stop all, play, next) to give it a global hotkey. Escape cancels while a hotkey is being typed.
+
 ## Credits
 
-Anemone is free to use. Made by **yvvid**.
+Anemone is free to use. Made by **Yanis “Yvvid” Arenes**.
 
 | Project | Use | Licence |
 | --- | --- | --- |
