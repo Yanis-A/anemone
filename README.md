@@ -10,7 +10,7 @@
 ![Version](https://img.shields.io/github/v/release/Yanis-A/anemone?color=8C7BFF)
 ![Interface: English and French](https://img.shields.io/badge/interface-English%20%7C%20Fran%C3%A7ais-8C7BFF)
 
-[Français : guide d'installation](guide-fr.md)
+[What's new](CHANGELOG.md) · [Français : guide d'installation](guide-fr.md)
 
 </div>
 
@@ -32,7 +32,7 @@ microphone.
 - **Your own VST3 effects** in the rack's slots, next to the built-in ones, found in your plugin folders (FL Studio's folders can be imported). VST3 only; Waves plugins are skipped.
 - **Windows' microphone, optionally**: while Anemone runs it can make the cable Windows' default microphone, so apps without a microphone setting (a browser tab, some games) hear your processed voice; quitting gives your microphone back.
 - **Mix and output**: one limiter before the call; your headphones get their own level, with your own voice optional.
-- A rearrangeable window with layout presets, global hotkeys, and a tray icon to keep it running.
+- A rearrangeable window with layout presets, global hotkeys, and a tray icon to keep it running. It can launch with Windows, and rests in standby while no app listens to the cable.
 - Interface in **English and French**, following your Windows language.
 
 <p align="center">
@@ -108,6 +108,8 @@ The window keeps its text short; this is the manual.
 - *Input*, *Output*, *Call output* (VB-Cable's input, which Discord takes as its microphone). A stereo input offers channel 1, 2, or 1 + 2 (averaged).
 - *Become Windows' microphone while Anemone runs*: for apps without a microphone setting; given back when Anemone quits.
 - *Open the device log* shows what an interface really gave when one stays silent.
+- *Launch with Windows*: Anemone starts at sign-in, hidden in the notification area. Turning it off in Task Manager's *Startup apps* turns the switch off too.
+- **Standby**: when no app listens to the cable, the window is hidden, and no music, pad or *Hear my own voice* is playing, Anemone stops its processing after 10 s and uses almost no CPU; the tray tooltip reads *Anemone · standby*. It wakes at once when an app opens the microphone.
 - Without VB-Cable, nothing goes to Discord, but your headphones still work.
 
 **Hotkeys**: Ctrl or Alt with a letter, a digit or the numpad, or F1 to F24. Ctrl+Alt alone is AltGr, so add Shift. Right-click a command (ON AIR, Stop all, play, next) to give it a global hotkey. Escape cancels while a hotkey is being typed.

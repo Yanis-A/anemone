@@ -1,6 +1,6 @@
 # Anemone : installation et réglages
 
-Anemone se place entre ton micro et ton chat vocal. Il nettoie ta voix et la met en avant, ajoute la musique, les pads de sons et des effets, puis envoie le tout à Discord ou au chat vocal d'un jeu, comme un micro ordinaire. Son interface est en français quand Windows l'est.
+Anemone se place entre ton micro et ton chat vocal. Il nettoie ta voix et la met en avant, ajoute la musique, les pads de sons et des effets, puis envoie le tout à Discord ou au chat vocal d'un jeu, comme un micro ordinaire. Son interface est en français quand Windows l'est. Les nouveautés de chaque version sont dans le [changelog](CHANGELOG.md) (en anglais).
 
 <p align="center">
   <img src="images/cockpit-fr.png" alt="La fenêtre d'Anemone en français : Voix et Rack FX à gauche, la Soundboard au centre, Musique, Mix et Sortie à droite" width="100%">
@@ -60,6 +60,8 @@ Si ton entrée a deux canaux (par exemple « Analogue 1/2 »), choisis le bon da
 - **T'entendre dans le casque** : active *Entendre ma voix* dans le panneau Sortie.
 - **Plus de son sur ton PC après l'installation de VB-Cable ?** Windows prend parfois le câble comme appareil par défaut. Appuie sur Win+R, tape `mmsys.cpl`, puis remets tes enceintes ou ton casque (onglet *Lecture*) et ton micro (onglet *Enregistrement*) comme périphériques par défaut. Ne mets jamais `CABLE Input` comme sortie par défaut : tout le son du PC partirait dans l'appel.
 - Fermer la fenêtre laisse Anemone tourner dans la zone de notification, à côté de l'horloge. Les réglages sont gardés dans `%APPDATA%\Anemone\settings.json`.
+- **Lancer avec Windows** (panneau des appareils) : Anemone démarre à l'ouverture de session, cachée près de l'horloge. La désactiver dans les *Applications de démarrage* du Gestionnaire des tâches décoche aussi la case.
+- **La veille** : quand aucune appli n'écoute le câble, que la fenêtre est cachée et que rien ne joue (musique, pads, *Entendre ma voix*), Anemone arrête son traitement au bout de 10 s et ne consomme presque plus rien ; l'infobulle de l'icône indique *Anemone · veille*. Elle se réveille dès qu'une appli ouvre le micro.
 
 ## Référence
 
